@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-4-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco4",
+  "ontologySha256": "3bddfbad971badf1b38405100611bb40dbc9c8f1177f08480903f342d02cf608",
+  "ontologyMetadataSha256": "58a15085b70875f4f11340c3093a86964b77c0333fc97bf39391c0fa8857f88b",
+  "sdkTreeSha256": "a4403c9cdfbca78ef372599d161ed915b21885927d44cf6b1bbe206e76c60e91",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2cc88b3ee8c6b6729ca284ea31c46006c853ba2ee08f3e9435d07e85b60de111"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0a4b8caf904a682bc33a0e82f244aba94a7c7d32289fd8d8774314dd26788ce2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "242855f620c069f045d8c9df3d97ac0b20766cbc505c2af3aca715a1cb0d5405"
+    },
+    {
+      "path": "sdk/ontology/actions/archiveIntakeBundle.ts",
+      "sha256": "9e0fed5c136df93cb5e1d883f6c9851ea27cbc8e20e7cbf352d068191c6d08c6"
+    },
+    {
+      "path": "sdk/ontology/actions/assignClericalTask.ts",
+      "sha256": "3b1bd06508edbf513e9cd500ef76dcd9a3eda795dcba7ee5e712a196c0cddcf4"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateOperator.ts",
+      "sha256": "26ccd62e040ac21066a44b6da7959dcda54531abd165fd8014e56eb327625a42"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchRecordBox.ts",
+      "sha256": "13b7111d635713d1935e9c7cb6576ccea70707c996be0255c1862b49ea896bf7"
+    },
+    {
+      "path": "sdk/ontology/actions/enableHermesJob.ts",
+      "sha256": "7b6261702e7187882874266b3a801860e935089e15ef834fb79f59ab9f55bef5"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyAuditEntry.ts",
+      "sha256": "eb25bbd5c9637b373449c005c438a2e7dc005763ad3277ca23113ed91e277a18"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "dc8de91fd2b17feb60458d135decab2a9825652f705df0a4f6c6a7ac77da6788"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "85c86ea230554ffe7b493e84b78687031db70ee4d9cb34fa8b51e4efeb9028a9"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "bc36cc10ee918dccc6ee46f037e6d0c1a7c2fc54d96a141eace7f491ec68f77c"
+    },
+    {
+      "path": "sdk/ontology/objects/ClericalTaskRecord.ts",
+      "sha256": "dbce6a158551f66f0fab03442b8ab1709281de140364915d5dcf0fd06b76b449"
+    },
+    {
+      "path": "sdk/ontology/objects/HermesJobSchedule.ts",
+      "sha256": "8a3a3074791b694bb2a83ebb7727772aa029fc1579c7dba4b8264d8bd2e89c61"
+    },
+    {
+      "path": "sdk/ontology/objects/IntakeFormBundle.ts",
+      "sha256": "4a000f0a303da7d1d3bf98fc4e2eeae967d48b11f30e2b9ba5d1986ee533d2c9"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorProfile.ts",
+      "sha256": "0e1e244473c0bc7c6712a29c9d6ffba40e06ce7e20f43ee680860781ae0036b6"
+    },
+    {
+      "path": "sdk/ontology/objects/RecordBoxDelivery.ts",
+      "sha256": "5f70c8fd0a3724cfa58542e9598b5647e55abbf68e6f48e3d849b502a8db9393"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

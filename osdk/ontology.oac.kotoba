@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.isco4clericalsupport.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4")
+  (:iri-base "https://itonami.cloud/ns/isco4-clerical-support#")
+
+  (class :isco4-clerical-support/ClericalTaskRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:isco4-clerical-support/DomainGovernedArtifact])
+    (:primary-key :isco4-clerical-support/entityId)
+    (:required [:isco4-clerical-support/entityId :isco4-clerical-support/taskCode :isco4-clerical-support/status :isco4-clerical-support/priority :isco4-clerical-support/assignedOperatorId :isco4-clerical-support/completedAt])
+    (:invariant "A task cannot transition to completed status unless all linked form bundles are archived.")
+    (:meaning "governs the state transitions of a clerical task from creation to completion"))
+
+  (class :isco4-clerical-support/IntakeFormBundle
+    (:extends [:kotoba/Resource])
+    (:implements [:isco4-clerical-support/DomainGovernedArtifact])
+    (:primary-key :isco4-clerical-support/entityId)
+    (:required [:isco4-clerical-support/entityId :isco4-clerical-support/bundleCode :isco4-clerical-support/formCount :isco4-clerical-support/isArchived :isco4-clerical-support/lastModifiedAt])
+    (:invariant "Task assignment requires the operator profile to be active and certification level to be at least 2.")
+    (:meaning "enforces that only active operators with valid certification can be assigned tasks"))
+
+  (class :isco4-clerical-support/RecordBoxDelivery
+    (:extends [:kotoba/Resource])
+    (:implements [:isco4-clerical-support/DomainGovernedArtifact])
+    (:primary-key :isco4-clerical-support/entityId)
+    (:required [:isco4-clerical-support/entityId :isco4-clerical-support/boxLabel :isco4-clerical-support/destinationCode :isco4-clerical-support/weightKg :isco4-clerical-support/isDelivered :isco4-clerical-support/dispatchedAt])
+    (:invariant "A record box delivery cannot be dispatched unless its containing bundle has at least one form.")
+    (:meaning "ensures record box deliveries are properly linked to their source form bundles"))
+
+  (class :isco4-clerical-support/OperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:isco4-clerical-support/DomainGovernedArtifact])
+    (:primary-key :isco4-clerical-support/entityId)
+    (:required [:isco4-clerical-support/entityId :isco4-clerical-support/operatorName :isco4-clerical-support/iscoSubGroup :isco4-clerical-support/certificationLevel :isco4-clerical-support/isActive :isco4-clerical-support/joinedAt])
+    (:invariant "Once isVerified is true, no property of the audit entry may be altered.")
+    (:meaning "guarantees that audit ledger entries cannot be modified after verification"))
+
+  (class :isco4-clerical-support/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:isco4-clerical-support/DomainGovernedArtifact])
+    (:primary-key :isco4-clerical-support/entityId)
+    (:required [:isco4-clerical-support/entityId :isco4-clerical-support/actionCode :isco4-clerical-support/actorId :isco4-clerical-support/targetEntityId :isco4-clerical-support/occurredAt :isco4-clerical-support/isVerified])
+    (:invariant "No two enabled Hermes jobs may share the same cron expression targeting the same operator group.")
+    (:meaning "prevents conflicting job schedules from running simultaneously"))
+
+  (class :isco4-clerical-support/HermesJobSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:isco4-clerical-support/DomainGovernedArtifact])
+    (:primary-key :isco4-clerical-support/entityId)
+    (:required [:isco4-clerical-support/entityId :isco4-clerical-support/jobName :isco4-clerical-support/cronExpression :isco4-clerical-support/isEnabled :isco4-clerical-support/lastRunAt :isco4-clerical-support/runCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Scheduled job configuration for the Hermes bot profile managing ISCO-4 workflows."))
+
+  (relation :isco4-clerical-support/operatorAssignedTasks
+    (:from :isco4-clerical-support/OperatorProfile)
+    (:to :isco4-clerical-support/ClericalTaskRecord)
+    (:foreign-key :isco4-clerical-support/entityId))
+
+  (relation :isco4-clerical-support/taskReferencesFormBundle
+    (:from :isco4-clerical-support/ClericalTaskRecord)
+    (:to :isco4-clerical-support/IntakeFormBundle)
+    (:foreign-key :isco4-clerical-support/entityId))
+
+  (relation :isco4-clerical-support/formBundleContainsDelivery
+    (:from :isco4-clerical-support/IntakeFormBundle)
+    (:to :isco4-clerical-support/RecordBoxDelivery)
+    (:foreign-key :isco4-clerical-support/entityId))
+
+  (relation :isco4-clerical-support/auditEntryTracksTask
+    (:from :isco4-clerical-support/AuditLedgerEntry)
+    (:to :isco4-clerical-support/ClericalTaskRecord)
+    (:foreign-key :isco4-clerical-support/entityId))
+
+  (relation :isco4-clerical-support/hermesJobMonitorsOperator
+    (:from :isco4-clerical-support/HermesJobSchedule)
+    (:to :isco4-clerical-support/OperatorProfile)
+    (:foreign-key :isco4-clerical-support/entityId))
+
+  (action :isco4-clerical-support/assign-clerical-task
+    (:target :isco4-clerical-support/ClericalTaskRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a clerical task to an operator and updates the task status."))
+
+  (action :isco4-clerical-support/archive-intake-bundle
+    (:target :isco4-clerical-support/IntakeFormBundle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an intake form bundle as archived and logs the action to the audit ledger."))
+
+  (action :isco4-clerical-support/dispatch-record-box
+    (:target :isco4-clerical-support/RecordBoxDelivery)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates the dispatch of a record box delivery and records the dispatch timestamp."))
+
+  (action :isco4-clerical-support/deactivate-operator
+    (:target :isco4-clerical-support/OperatorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deactivates an operator profile and reassigns any pending tasks."))
+
+  (action :isco4-clerical-support/verify-audit-entry
+    (:target :isco4-clerical-support/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an audit ledger entry as verified after review."))
+
+  (action :isco4-clerical-support/enable-hermes-job
+    (:target :isco4-clerical-support/HermesJobSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables a scheduled Hermes job and validates the cron expression."))
+
+)
