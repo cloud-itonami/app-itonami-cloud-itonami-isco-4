@@ -1,23 +1,16 @@
-export {
-  archiveIntakeBundle,
-  assignClericalTask,
-  deactivateOperator,
-  dispatchRecordBox,
-  enableHermesJob,
-  verifyAuditEntry,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  ClericalTaskRecord,
-  HermesJobSchedule,
-  IntakeFormBundle,
-  OperatorProfile,
-  RecordBoxDelivery,
+  RepositoryAnchor,
+  Isco4ConceptNode,
+  Isco4CrosswalkEdge,
+  Isco4Receipt,
+  Isco4SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
